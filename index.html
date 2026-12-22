@@ -4,9 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZombieVerse</title>
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-  <h1>ZombieVerse</h1>
-  <p>Funciona.</p>
+
+  <header class="cabecera">
+    <h1 class="logo">ZombieVerse</h1>
+  </header>
+
+  <main class="catalogo">
+
+    <!-- ===================== LUGAR 1 ===================== -->
+    <section class="lugar" style="--acento: #4da3ff;">
+      <h2 class="lugar-titulo"
+          data-es="Personajes de Nombre del lugar"
+          data-en="Characters of Place name"
+          data-fi="Paikan nimi: hahmot">Personajes de Nombre del lugar</h2>
+
+      <!-- Banner clicable: imagen en images/lugar-001.png -->
+      <a class="banner-lugar" href="lugar-001.html" aria-label="Lugar 001">
+        <div class="marco-banner">
+          <img src="images/lugar-001.png" alt="Lugar 001">
+        </div>
+      </a>
+
+      <div class="fila-personajes">
+
+        <!-- PERSONAJE 1 -->
+        <div class="personaje" style="--acento: #4da3ff;">
+          <a class="tarjeta" href="oc-001.html" aria-label="Personaje 001">
+            <div class="marco">
+              <img src="images/oc-001.png" alt="Personaje 001">
+            </div>
+          </a>
+          <a class="boton-ver" href="oc-001.html">Ver personaje</a>
+        </div>
+
+        <!-- PERSONAJE 2 -->
+        <div class="personaje" style="--acento: #ff6b8b;">
+          <a class="tarjeta" href="oc-002.html" aria-label="Personaje 002">
+            <div class="marco">
+              <img src="images/oc-002.png" alt="Personaje 002">
+            </div>
+          </a>
+          <a class="boton-ver" href="oc-002.html">Ver personaje</a>
+        </div>
+
+        <!-- PERSONAJE 3 -->
+        <div class="personaje" style="--acento: #7ee081;">
+          <a class="tarjeta" href="oc-003.html" aria-label="Personaje 003">
+            <div class="marco">
+              <img src="images/oc-003.png" alt="Personaje 003">
+            </div>
+          </a>
+          <a class="boton-ver" href="oc-003.html">Ver personaje</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js?v=1"></script>
 </body>
 </html>
