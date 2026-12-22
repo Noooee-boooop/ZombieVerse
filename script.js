@@ -52,16 +52,16 @@ document.querySelectorAll(".marco img, .marco-banner img").forEach(function (img
   var caja = document.createElement("div");
   caja.className = "selector-tema";
   caja.setAttribute("role", "group");
-  caja.setAttribute("aria-label", "Fondo / Background / Tausta");
+  caja.setAttribute("aria-label", "Fondo / Background");
 
   var botonBlanco = document.createElement("button");
   botonBlanco.type = "button";
-  botonBlanco.setAttribute("aria-label", "Blanco / White / Valkoinen");
+  botonBlanco.setAttribute("aria-label", "Blanco / White");
   botonBlanco.innerHTML = '<span class="punto punto-blanco"></span>';
 
   var botonNegro = document.createElement("button");
   botonNegro.type = "button";
-  botonNegro.setAttribute("aria-label", "Negro / Black / Musta");
+  botonNegro.setAttribute("aria-label", "Negro / Black");
   botonNegro.innerHTML = '<span class="punto punto-negro"></span>';
 
   caja.appendChild(botonBlanco);
@@ -89,23 +89,22 @@ document.querySelectorAll(".marco img, .marco-banner img").forEach(function (img
 })();
 
 /* ==========================================================
-   IDIOMAS: Español (es) · English (en) · Suomi (fi)
+   IDIOMAS: Español (es) · English (en)
    ========================================================== */
 (function () {
   var IDIOMAS = [
     { codigo: "es", nombre: "Español" },
-    { codigo: "en", nombre: "English" },
-    { codigo: "fi", nombre: "Suomi" }
+    { codigo: "en", nombre: "English" }
   ];
 
   // TRADUCCIONES DE LA INTERFAZ
   // La clave es el texto en español tal cual está escrito en el HTML.
   var TRAD = {
-    "← Volver al catálogo": { en: "← Back to catalog", fi: "← Takaisin katalogiin" },
-    "Ver personaje": { en: "View character", fi: "Näytä hahmo" },
-    "Descripción": { en: "Description", fi: "Kuvaus" },
-    "Escribí acá la descripción de tu personaje.": { en: "Write your character's description here.", fi: "Kirjoita hahmosi kuvaus tähän." },
-    "Escribí acá la descripción del lugar.": { en: "Write the place description here.", fi: "Kirjoita paikan kuvaus tähän." }
+    "← Volver al catálogo": { en: "← Back to catalog" },
+    "Ver personaje": { en: "View character" },
+    "Descripción": { en: "Description" },
+    "Escribí acá la descripción de tu personaje.": { en: "Write your character's description here." },
+    "Escribí acá la descripción del lugar.": { en: "Write the place description here." }
   };
 
   var estilo = document.createElement("style");
@@ -118,11 +117,12 @@ document.querySelectorAll(".marco img, .marco-banner img").forEach(function (img
     ".selector-idioma option{background:#1a2133;color:#eef2fa;}";
   document.head.appendChild(estilo);
 
+  /* Idioma guardado (español por defecto; si es otro, vuelve a español) */
   var actual = "es";
   try {
     actual = localStorage.getItem("hv-idioma") || "es";
   } catch (e) {}
-  if (actual !== "es" && actual !== "en" && actual !== "fi") actual = "es";
+  if (actual !== "es" && actual !== "en") actual = "es";
 
   /* Textos de la interfaz que están en TRAD */
   var nodos = [];
@@ -138,9 +138,9 @@ document.querySelectorAll(".marco img, .marco-banner img").forEach(function (img
     }
   }
 
-  /* Tus textos con data-es / data-en / data-fi */
+  /* Tus textos con data-es / data-en */
   var propios = [];
-  document.querySelectorAll("[data-es],[data-en],[data-fi]").forEach(function (el) {
+  document.querySelectorAll("[data-es],[data-en]").forEach(function (el) {
     propios.push({ el: el, original: el.innerHTML });
   });
 
@@ -169,7 +169,7 @@ document.querySelectorAll(".marco img, .marco-banner img").forEach(function (img
 
   var selector = document.createElement("select");
   selector.className = "selector-idioma";
-  selector.setAttribute("aria-label", "Idioma / Language / Kieli");
+  selector.setAttribute("aria-label", "Idioma / Language");
   IDIOMAS.forEach(function (idioma) {
     var opcion = document.createElement("option");
     opcion.value = idioma.codigo;
