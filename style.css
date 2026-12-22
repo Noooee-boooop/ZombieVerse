@@ -1,0 +1,293 @@
+/* ===== COLORES (editá acá para cambiar todo el estilo) ===== */
+:root {
+  --fondo: #0f1420;
+  --fondo-tarjeta: #1a2133;
+  --texto: #eef2fa;
+  --texto-suave: #9aa6bf;
+  --acento: #4da3ff; /* color por defecto, cada sección/tarjeta puede tener el suyo */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== CABECERA ===== */
+.cabecera {
+  text-align: center;
+  padding: 56px 16px 40px;
+}
+
+.logo {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ===== CATÁLOGO ===== */
+.catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ===== CAJA DE CADA LUGAR (sin fondo ni borde) ===== */
+.lugar {
+  background: none;
+  border: none;
+  padding: 16px;
+}
+
+.lugar-titulo {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+/* ===== BANNER DEL LUGAR ===== */
+.banner-lugar {
+  display: block;
+  text-decoration: none;
+  border-radius: 16px;
+  padding: 6px;
+  background: none;
+  border: 2px solid transparent;
+  margin-bottom: 20px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.banner-lugar:hover,
+.banner-lugar:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--acento);
+  outline: none;
+}
+
+.banner-lugar:active {
+  transform: scale(0.99);
+}
+
+/* ===== FILA DE PERSONAJES ===== */
+.fila-personajes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 12px;
+  justify-content: start;
+}
+
+.personaje {
+  width: 100%;
+  max-width: 240px;
+}
+
+/* ===== TARJETA DE PERSONAJE ===== */
+.tarjeta {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 5px;
+  background: none;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--acento);
+  outline: none;
+}
+
+.tarjeta:active {
+  transform: scale(0.98);
+}
+
+/* Botón "Ver personaje" */
+.boton-ver {
+  display: block;
+  margin-top: 10px;
+  padding: 6px 4px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f1420;
+  background: var(--acento);
+  border-radius: 999px;
+  transition: opacity 0.2s ease;
+}
+
+.boton-ver:hover,
+.boton-ver:focus-visible {
+  opacity: 0.8;
+  outline: none;
+}
+
+/* ===== MARCOS DE IMAGEN ===== */
+.marco {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--acento), var(--fondo-tarjeta) 80%);
+}
+
+.marco-banner {
+  position: relative;
+  aspect-ratio: 16 / 6;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--acento), var(--fondo-tarjeta) 80%);
+}
+
+.marco img,
+.marco-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Espacio vacío cuando todavía no hay ilustración */
+.sin-imagen {
+  border: 2px dashed var(--acento);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+}
+
+.sin-imagen img {
+  display: none;
+}
+
+.sin-imagen::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: var(--acento);
+  opacity: 0.5;
+}
+
+.marco.sin-imagen::after {
+  font-size: 2.2rem;
+}
+
+/* ===== PÁGINAS INTERNAS (personaje y lugar) ===== */
+.perfil {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--acento);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+.perfil-contenido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.perfil .marco {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.perfil .marco.sin-imagen::after {
+  font-size: 4rem;
+}
+
+.perfil-nombre {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.perfil h2 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.perfil p {
+  color: var(--texto-suave);
+}
+
+.lugar-info {
+  display: grid;
+  gap: 16px;
+}
+
+/* ===== COMPUTADORA / TABLET ===== */
+@media (min-width: 700px) {
+  .logo {
+    font-size: 2.6rem;
+  }
+
+  .lugar {
+    padding: 24px;
+  }
+
+  .lugar-titulo {
+    font-size: 1.4rem;
+  }
+
+  .marco-banner {
+    aspect-ratio: 5 / 1;
+  }
+
+  .fila-personajes {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .tarjeta {
+    border-radius: 20px;
+    padding: 8px;
+  }
+
+  .marco {
+    border-radius: 14px;
+  }
+
+  .boton-ver {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .marco.sin-imagen::after {
+    font-size: 4rem;
+  }
+
+  .perfil-contenido {
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+  }
+
+  .perfil .marco {
+    margin: 0;
+  }
+}
