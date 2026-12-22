@@ -3,33 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personaje 001 | ZombieVerse</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <title>Silas | ZombieVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&family=Tektur:wght@800&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="silas.css?v=1">
 </head>
-<body>
+<body class="silas">
 
-  <main class="perfil" style="--acento: #4da3ff;">
-    <a class="volver" href="index.html">← Volver al catálogo</a>
+  <!-- (c) Estilo adaptado del layout de LEOnel: https://layouts.spacehey.com/layout?id=81407 -->
 
-    <article class="perfil-contenido">
+  <!-- BARRA SUPERIOR -->
+  <header class="s-barra">
+    <a class="s-volver" href="index.html">← Volver al catálogo</a>
+    <h1 class="s-titulo">Silas</h1>
+  </header>
 
-      <div class="marco">
-        <img src="images/oc-001.png" alt="Personaje 001">
-      </div>
+  <main class="s-contenedor">
+    <div class="s-panel">
 
-      <div class="perfil-info">
-        <h1 class="perfil-nombre"
-            data-es="Nombre del personaje"
-            data-en="Character name"
-            data-fi="Hahmon nimi">Nombre del personaje</h1>
+      <!-- ===== FILA SUPERIOR: texto con scroll + arte ===== -->
+      <section class="s-info">
 
-        <h2>Descripción</h2>
-        <p>Escribí acá la descripción de tu personaje.</p>
-      </div>
+        <div class="s-scroll">
+          <h3 data-es="Título" data-en="Title">Título</h3>
+          <p data-es="Escribí acá una presentación de Silas. Cuando el texto sea más largo que la caja, aparece el scroll."
+             data-en="Write an introduction to Silas here. When the text is longer than the box, a scrollbar appears.">Escribí acá una presentación de Silas. Cuando el texto sea más largo que la caja, aparece el scroll.</p>
+        </div>
 
-    </article>
+        <!-- Arte con esquina cortada: subí images/silas-arte.png -->
+        <div class="s-img s-arte">
+          <img src="images/silas-arte.png" alt="Silas" onerror="this.parentElement.classList.add('s-sin')">
+        </div>
+
+      </section>
+
+      <!-- ===== COLUMNAS ===== -->
+      <section class="s-cols">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <aside>
+
+          <!-- Foto inclinada: usa images/oc-001.png -->
+          <div class="s-foto">
+            <div class="s-img">
+              <img src="images/oc-001.png" alt="Silas" onerror="this.parentElement.classList.add('s-sin')">
+            </div>
+          </div>
+
+          <!-- RELACIONES -->
+          <div class="s-caja">
+            <h2 data-es="Relaciones" data-en="Relationships">Relaciones</h2>
+            <div class="s-amigos">
+              <div class="s-persona">
+                <div class="s-img"><img src="images/rel-001.png" alt="" onerror="this.parentElement.classList.add('s-sin')"></div>
+                <p>—</p>
+              </div>
+              <div class="s-persona">
+                <div class="s-img"><img src="images/rel-002.png" alt="" onerror="this.parentElement.classList.add('s-sin')"></div>
+                <p>—</p>
+              </div>
+              <div class="s-persona">
+                <div class="s-img"><img src="images/rel-003.png" alt="" onerror="this.parentElement.classList.add('s-sin')"></div>
+                <p>—</p>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- COLUMNA DERECHA -->
+        <div>
+
+          <!-- DETALLES -->
+          <div class="s-caja">
+            <h2 data-es="Detalles" data-en="Details">Detalles</h2>
+            <div class="s-cuerpo">
+              <table class="s-tabla">
+                <tr>
+                  <td data-es="Nombre real" data-en="Real name">Nombre real</td>
+                  <td>Silas</td>
+                </tr>
+                <tr>
+                  <td data-es="Apodo(s)" data-en="Nickname(s)">Apodo(s)</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-es="Edad" data-en="Age">Edad</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-es="Género" data-en="Gender">Género</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-es="Especie" data-en="Species">Especie</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-es="Origen" data-en="Origin">Origen</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-es="Ocupación" data-en="Occupation">Ocupación</td>
+                  <td>—</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- PERSONALIDAD E HISTORIA -->
+          <div class="s-caja">
+            <h2 data-es="Sobre Silas" data-en="About Silas">Sobre Silas</h2>
+
+            <div class="s-blurb">
+              <h4 data-es="Personalidad" data-en="Personality">Personalidad</h4>
+              <p data-es="Escribí acá la personalidad de Silas." data-en="Write Silas's personality here.">Escribí acá la personalidad de Silas.</p>
+            </div>
+
+            <div class="s-blurb">
+              <h4 data-es="Historia" data-en="Background">Historia</h4>
+              <p data-es="Escribí acá la historia de Silas." data-en="Write Silas's background here.">Escribí acá la historia de Silas.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
   </main>
 
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
